@@ -1,0 +1,12 @@
+# Generated artifacts (rebuild with scripts/build.sh)
+*.vmfb
+*.mlirbc
+*.irpa
+*.ptx
+*.bc
+*.npy
+*.png
+*.json
+input/
+export/vit_b_16.mlir
+vit_flow_readable.mlir
