@@ -7,6 +7,16 @@
 *.npy
 *.png
 *.json
+*.bin
+*.bak
 input/
 export/vit_b_16.mlir
 vit_flow_readable.mlir
+
+# Profiling captures (large binaries; keep only per_dispatch_wall.md)
+traces/cpu/
+traces/cuda/
+traces/torch/
+
+# IREE dispatch dumps
+test_cutlass/dumps/

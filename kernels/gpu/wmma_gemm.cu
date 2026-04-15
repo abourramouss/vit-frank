@@ -4,6 +4,12 @@
 // Block tile: 32x32 (2x2 warps, each warp handles 16x16 via WMMA)
 // K blocking: 32 (4 WMMA K-steps of 8 per shared memory load)
 // Threads: 128 (4 warps)
+//
+// Entry points (4 dispatches, all from this file → wmma_gemm.ptx):
+//   Dispatch 5  → main_async_dispatch_5_batch_matmul_197x1x2304x768_f32   (QKV projection)
+//   Dispatch 8  → main_async_dispatch_8_matmul_197x768x768_f32            (output projection)
+//   Dispatch 11 → main_async_dispatch_11_batch_matmul_1x197x3072x768_f32  (MLP FC1)
+//   Dispatch 12 → main_async_dispatch_12_batch_matmul_1x197x768x3072_f32  (MLP FC2)
 
 #include <mma.h>
 using namespace nvcuda;

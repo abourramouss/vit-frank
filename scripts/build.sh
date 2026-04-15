@@ -128,8 +128,9 @@ if $USE_CPU; then
     $IREE_COMPILE export/vit_b_16.mlir \
         --iree-hal-target-backends=llvm-cpu \
         --iree-opt-level=O3 \
+        --iree-hal-executable-object-search-path=$CPU \
         $SUBS \
-        -o vit_cpu.vmfb 2>&1 | grep -c "substituted"
+        -o vit_cpu.vmfb
 
     echo ""
     echo "=== Done ==="
